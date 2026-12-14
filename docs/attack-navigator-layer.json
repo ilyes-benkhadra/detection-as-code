@@ -1,0 +1,128 @@
+{
+  "name": "detection-as-code",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques couvertes par au moins une règle testée",
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#2f9e44"
+    ],
+    "minValue": 0,
+    "maxValue": 3
+  },
+  "techniques": [
+    {
+      "techniqueID": "T1027",
+      "score": 1,
+      "comment": "Commande encodée en base64 puis exécutée",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1053.003",
+      "score": 2,
+      "comment": "Fichier cron créé ou modifié; Tâche cron ajoutée en ligne de commande",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059.004",
+      "score": 3,
+      "comment": "Reverse shell bash via /dev/tcp ou /dev/udp; Reverse shell lancé avec netcat, ncat ou socat; Script téléchargé et exécuté directement (curl | sh)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059.006",
+      "score": 1,
+      "comment": "Stabilisation d'un shell avec pty.spawn",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1070.003",
+      "score": 1,
+      "comment": "Effacement de l'historique du shell",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1083",
+      "score": 1,
+      "comment": "Recherche de binaires SUID",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1095",
+      "score": 1,
+      "comment": "Reverse shell lancé avec netcat, ncat ou socat",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1098.004",
+      "score": 1,
+      "comment": "Modification d'un fichier authorized_keys",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 1,
+      "comment": "Script téléchargé et exécuté directement (curl | sh)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1110.001",
+      "score": 2,
+      "comment": "Brute force SSH depuis une même adresse; Échec d'authentification SSH",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1136.001",
+      "score": 1,
+      "comment": "Création d'un compte local",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1140",
+      "score": 1,
+      "comment": "Commande encodée en base64 puis exécutée",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1190",
+      "score": 3,
+      "comment": "Injection SQL dans l'URL; Tentative Log4Shell (lookup JNDI) dans une requête web; Trace d'un lookup JNDI déjà substitué par Log4j; Traversée de répertoires ou inclusion de fichier local",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1505.003",
+      "score": 1,
+      "comment": "Commande système passée à un webshell",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1547.006",
+      "score": 1,
+      "comment": "Chargement manuel d'un module noyau",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1548.001",
+      "score": 1,
+      "comment": "Bit SUID posé sur un fichier",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1548.003",
+      "score": 1,
+      "comment": "Modification de la configuration sudo",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1595.002",
+      "score": 1,
+      "comment": "Scanner de vulnérabilités identifié par son User-Agent",
+      "enabled": true
+    }
+  ]
+}
