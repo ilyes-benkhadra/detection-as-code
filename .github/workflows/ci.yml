@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    name: Valider, tester et convertir les règles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer
+        run: pip install -e ".[dev]"
+
+      - name: Lint du code Python
+        run: ruff check .
+
+      - name: Métadonnées des règles (id, ATT&CK, faux positifs, cas de test)
+        run: dac validate
+
+      - name: Vrais positifs / vrais négatifs
+        run: dac test
+
+      - name: Tests unitaires
+        run: pytest -q
+
+      - name: Carte de couverture à jour
+        run: dac coverage --check
+
+      - name: Conversion Splunk, Elastic Lucene, ES|QL
+        run: dac convert -o build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: requetes-siem
+          path: build/
