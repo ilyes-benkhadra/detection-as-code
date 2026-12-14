@@ -1,0 +1,36 @@
+[project]
+name = "detection-as-code"
+version = "0.1.0"
+description = "Règles de détection Sigma testées comme du code"
+requires-python = ">=3.11"
+dependencies = [
+  "pySigma>=2.4,<3",
+  "pySigma-backend-splunk>=3.2",
+  "pySigma-backend-elasticsearch>=2.2",
+  "PyYAML>=6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[project.scripts]
+dac = "dac.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["dac"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101"]
