@@ -1,0 +1,25 @@
+title: Modification d'un fichier authorized_keys
+id: 64493609-7647-5489-ac73-ec2db4496f49
+description: Ajout d'une clé SSH pour garder un accès sans mot de passe.
+references:
+  - https://attack.mitre.org/techniques/T1098/004/
+author: Ilyes Benkhadra
+date: 2026-12-15
+status: test
+tags:
+  - attack.persistence
+  - attack.t1098.004
+logsource:
+  product: linux
+  category: file_event
+detection:
+  selection:
+    TargetFilename|endswith:
+      - '/.ssh/authorized_keys'
+      - '/.ssh/authorized_keys2'
+  filter_sshd:
+    Image|endswith: '/ssh-copy-id'
+  condition: selection and not filter_sshd
+falsepositives:
+  - Ajout de clé par un administrateur ou un outil de gestion de configuration
+level: medium

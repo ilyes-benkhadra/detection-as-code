@@ -1,0 +1,24 @@
+title: Modification de la configuration sudo
+id: 28fe4d84-06a3-5076-b3c5-3a92d40dc4cb
+description: Écriture dans /etc/sudoers ou /etc/sudoers.d pour s'accorder des droits root.
+references:
+  - https://attack.mitre.org/techniques/T1548/003/
+author: Ilyes Benkhadra
+date: 2026-12-15
+status: test
+tags:
+  - attack.privilege-escalation
+  - attack.t1548.003
+logsource:
+  product: linux
+  category: file_event
+detection:
+  selection:
+    - TargetFilename: '/etc/sudoers'
+    - TargetFilename|startswith: '/etc/sudoers.d/'
+  filter_visudo:
+    Image|endswith: '/visudo'
+  condition: selection and not filter_visudo
+falsepositives:
+  - Gestion de configuration (Ansible écrit dans sudoers.d)
+level: high

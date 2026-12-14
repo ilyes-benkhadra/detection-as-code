@@ -1,0 +1,32 @@
+title: Fichier cron créé ou modifié
+id: 20cd2b2a-3638-5ea8-be2c-e57ec80325ac
+description: Écriture dans un répertoire cron, vue par la surveillance de fichiers (auditd, FIM).
+references:
+  - https://attack.mitre.org/techniques/T1053/003/
+author: Ilyes Benkhadra
+date: 2026-12-15
+status: test
+tags:
+  - attack.persistence
+  - attack.t1053.003
+logsource:
+  product: linux
+  category: file_event
+detection:
+  selection:
+    - TargetFilename: '/etc/crontab'
+    - TargetFilename|startswith:
+        - '/etc/cron.d/'
+        - '/etc/cron.hourly/'
+        - '/etc/cron.daily/'
+        - '/var/spool/cron/'
+  filter_pkg:
+    Image|endswith:
+      - '/dpkg'
+      - '/apt'
+      - '/rpm'
+      - '/dnf'
+  condition: selection and not filter_pkg
+falsepositives:
+  - Gestion de configuration
+level: medium

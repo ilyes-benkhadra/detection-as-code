@@ -1,0 +1,27 @@
+title: Stabilisation d'un shell avec pty.spawn
+id: bb53a5d2-01c7-5a82-bd33-0d5a31cbf880
+description: |
+  Après un reverse shell, l'attaquant lance souvent `python -c 'import pty; pty.spawn("/bin/bash")'`
+  pour obtenir un vrai terminal (complétion, sudo, su).
+references:
+  - https://attack.mitre.org/techniques/T1059/006/
+author: Ilyes Benkhadra
+date: 2026-12-15
+status: test
+tags:
+  - attack.execution
+  - attack.t1059.006
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_img:
+    Image|re: '/python[0-9.]*$'
+  selection_cmd:
+    CommandLine|contains|all:
+      - 'pty'
+      - 'spawn'
+  condition: all of selection_*
+falsepositives:
+  - Outils d'automatisation qui pilotent un terminal (expect en Python)
+level: high

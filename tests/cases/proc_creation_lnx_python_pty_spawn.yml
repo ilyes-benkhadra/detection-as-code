@@ -1,0 +1,6 @@
+match:
+  - {Image: /usr/bin/python3, CommandLine: "python3 -c 'import pty; pty.spawn(\"/bin/bash\")'"}
+  - {Image: /usr/bin/python3.11, CommandLine: "python3.11 -c 'import pty;pty.spawn(\"/bin/sh\")'"}
+no_match:
+  - {Image: /usr/bin/python3, CommandLine: "python3 manage.py runserver"}
+  - {Image: /usr/bin/perl, CommandLine: "perl -e 'use IO::Pty; spawn()'"}

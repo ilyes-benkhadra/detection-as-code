@@ -1,0 +1,8 @@
+match:
+  - {Image: /usr/bin/chmod, CommandLine: "chmod u+s /bin/bash"}
+  - {Image: /bin/chmod, CommandLine: "chmod 4755 /tmp/rootbash"}
+  - {Image: /bin/chmod, CommandLine: "chmod +s /usr/bin/find"}
+no_match:
+  - {Image: /bin/chmod, CommandLine: "chmod 755 deploy.sh"}
+  - {Image: /bin/chmod, CommandLine: "chmod u+x run.sh"}
+  - {Image: /bin/chmod, CommandLine: "chmod 0644 /etc/motd"}

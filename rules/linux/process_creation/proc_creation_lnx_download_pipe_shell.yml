@@ -1,0 +1,30 @@
+title: Script téléchargé et exécuté directement (curl | sh)
+id: 25486f70-3e19-540b-8d88-9a6bee4f98af
+description: |
+  Télécharger un script et le passer directement à un shell ne laisse aucun fichier
+  sur le disque. Très utilisé pour déposer un implant ou un mineur.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+  - https://attack.mitre.org/techniques/T1059/004/
+author: Ilyes Benkhadra
+date: 2026-12-15
+status: test
+tags:
+  - attack.command-and-control
+  - attack.t1105
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_dl:
+    CommandLine|contains:
+      - 'curl '
+      - 'wget '
+  selection_pipe:
+    CommandLine|re: '\|\s*(sudo\s+)?(ba|z|da)?sh([^a-z]|$)'
+  condition: all of selection_*
+falsepositives:
+  - Installateurs officiels documentés ainsi (rustup, nvm) lancés par un développeur
+level: medium

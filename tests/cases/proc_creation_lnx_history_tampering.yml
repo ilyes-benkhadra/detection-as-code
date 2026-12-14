@@ -1,0 +1,9 @@
+match:
+  - {Image: /bin/bash, CommandLine: "bash -c 'history -c'"}
+  - {Image: /bin/rm, CommandLine: "rm -f /root/.bash_history"}
+  - {Image: /bin/bash, CommandLine: "bash -c 'unset HISTFILE; ./x'"}
+  - {Image: /bin/ln, CommandLine: "ln -sf /dev/null /home/bob/.bash_history"}
+no_match:
+  - {Image: /bin/cat, CommandLine: "cat /home/bob/.bash_history"}
+  - {Image: /bin/grep, CommandLine: "grep ssh /root/.bash_history"}
+  - {Image: /bin/bash, CommandLine: "bash -c 'history | tail'"}

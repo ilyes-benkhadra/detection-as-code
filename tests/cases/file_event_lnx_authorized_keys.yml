@@ -1,0 +1,6 @@
+match:
+  - {Image: /bin/bash, TargetFilename: /root/.ssh/authorized_keys}
+  - {Image: /usr/bin/tee, TargetFilename: /home/www-data/.ssh/authorized_keys}
+no_match:
+  - {Image: /usr/bin/ssh-copy-id, TargetFilename: /home/alice/.ssh/authorized_keys}
+  - {Image: /usr/bin/ssh-keygen, TargetFilename: /home/alice/.ssh/known_hosts}

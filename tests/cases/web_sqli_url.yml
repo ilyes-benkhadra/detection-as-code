@@ -1,0 +1,9 @@
+match:
+  - {cs-method: GET, cs-uri-stem: /rest/products/search, cs-uri-query: "q=')) UNION SELECT id, email, password, '4', '5', '6', '7', '8', '9' FROM Users--", c-ip: 192.168.22.171}
+  - {cs-method: GET, cs-uri-stem: /item.php, cs-uri-query: "id=1%27%20OR%201%3D1--", c-ip: 10.0.0.5}
+  - {cs-method: GET, cs-uri-stem: /item.php, cs-uri-query: "id=1' and sleep(5)#", c-ip: 10.0.0.5}
+  - {cs-method: GET, cs-uri-stem: /login, cs-uri-query: "user=admin'--&pass=x", c-ip: 10.0.0.5}
+no_match:
+  - {cs-method: GET, cs-uri-stem: /rest/products/search, cs-uri-query: "q=apple juice", c-ip: 10.0.0.12}
+  - {cs-method: GET, cs-uri-stem: /blog, cs-uri-query: "title=l'union fait la force", c-ip: 10.0.0.12}
+  - {cs-method: GET, cs-uri-stem: /search, cs-uri-query: "q=rock+and+roll&page=2", c-ip: 10.0.0.12}

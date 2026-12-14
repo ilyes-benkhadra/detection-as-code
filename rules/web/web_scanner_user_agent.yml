@@ -1,0 +1,33 @@
+title: Scanner de vulnérabilités identifié par son User-Agent
+id: 296080f4-bf7c-5e98-a7d9-4ad01c25771e
+description: |
+  Les outils offensifs gardent souvent leur User-Agent par défaut. Ce n'est pas une
+  attaque réussie, mais c'est un bon signal de reconnaissance active.
+references:
+  - https://attack.mitre.org/techniques/T1595/002/
+author: Ilyes Benkhadra
+date: 2026-12-15
+status: test
+tags:
+  - attack.reconnaissance
+  - attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains:
+      - 'sqlmap'
+      - 'Nikto'
+      - 'Nuclei'
+      - 'gobuster'
+      - 'dirbuster'
+      - 'feroxbuster'
+      - 'ffuf'
+      - 'wpscan'
+      - 'masscan'
+      - 'Nmap Scripting Engine'
+      - 'hydra'
+  condition: selection
+falsepositives:
+  - Scans autorisés de l'équipe sécurité (filtrer par IP source)
+level: medium

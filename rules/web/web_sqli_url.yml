@@ -1,0 +1,37 @@
+title: Injection SQL dans l'URL
+id: 629caebe-788a-5754-a1d9-b80a05c69243
+description: |
+  Motifs typiques d'injection SQL dans la query string : UNION SELECT, commentaires,
+  tautologies, fonctions de temporisation. La query est souvent encodée (%27 pour ').
+references:
+  - https://owasp.org/Top10/A03_2021-Injection/
+  - https://attack.mitre.org/techniques/T1190/
+author: Ilyes Benkhadra
+date: 2026-12-15
+status: test
+tags:
+  - attack.initial-access
+  - attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection_keywords:
+    cs-uri-query|contains:
+      - 'union select'
+      - 'union+select'
+      - 'union%20select'
+      - 'union all select'
+      - 'information_schema'
+      - 'sleep('
+      - 'benchmark('
+      - 'waitfor delay'
+      - 'extractvalue('
+      - 'updatexml('
+  selection_tautology:
+    cs-uri-query|re: '(?i)(%27|'')(\s|\+|%20)*(or|and)(\s|\+|%20)+[^&]{0,20}(=|%3d)'
+  selection_comment:
+    cs-uri-query|re: '(?i)(%27|'')(\s|\+|%20)*(--|%2d%2d|#|%23)'
+  condition: 1 of selection_*
+falsepositives:
+  - Moteurs de recherche internes où l'utilisateur tape du SQL (forums techniques)
+level: high

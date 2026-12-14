@@ -1,0 +1,6 @@
+match:
+  - {cs-uri-stem: /uploads/shell.php, cs-uri-query: "cmd=whoami"}
+  - {cs-uri-stem: /images/x.php, cs-uri-query: "a=1&cmd=cat%20/etc/passwd"}
+no_match:
+  - {cs-uri-stem: /admin/console, cs-uri-query: "cmd=status"}
+  - {cs-uri-stem: /search, cs-uri-query: "q=whoami+wikipedia"}

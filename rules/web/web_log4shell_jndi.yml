@@ -1,0 +1,31 @@
+title: Tentative Log4Shell (lookup JNDI) dans une requête web
+id: a4887f38-0e23-57e8-9e5a-d0a57572c468
+description: |
+  Charge Log4Shell (CVE-2021-44228) dans l'URL ou le User-Agent, y compris les
+  variantes encodées et camouflées (${lower:j}ndi, ${::-j}).
+references:
+  - https://nvd.nist.gov/vuln/detail/CVE-2021-44228
+  - https://attack.mitre.org/techniques/T1190/
+author: Ilyes Benkhadra
+date: 2026-12-15
+status: test
+tags:
+  - attack.initial-access
+  - attack.t1190
+  - cve.2021-44228
+logsource:
+  category: webserver
+detection:
+  selection_plain:
+    - cs-uri-query|contains:
+        - '${jndi:'
+        - '%24%7Bjndi'
+        - '%24%7bjndi'
+    - cs-user-agent|contains: '${jndi:'
+  selection_obfuscated:
+    - cs-uri-query|re: '(?i)(\$|%24)(\{|%7b).{0,30}(\$|%24)(\{|%7b)(lower|upper|::-|env|sys|date)'
+    - cs-user-agent|re: '(?i)\$\{.{0,30}\$\{(lower|upper|::-|env|sys|date)'
+  condition: 1 of selection_*
+falsepositives:
+  - Scanners de vulnérabilités autorisés
+level: high

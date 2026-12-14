@@ -1,0 +1,6 @@
+match:
+  - {message: "o.a.s.h.RequestHandlerBase org.apache.solr.common.SolrException: Error CREATEing SolrCore 'ldap://192.168.22.171:1389/exp': Unable to create core"}
+  - {message: "WARN Lookup failed rmi://10.0.0.5:1099/Object"}
+no_match:
+  - {message: "INFO Connecting to directory ldap://ldap.corp.example/ for user sync"}
+  - {message: "o.a.s.c.CoreContainer Loaded core 'collection1'"}

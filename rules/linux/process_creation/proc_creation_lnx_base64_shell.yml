@@ -1,0 +1,23 @@
+title: Commande encodée en base64 puis exécutée
+id: a954fa43-0a8e-5c20-8191-d44adeff235b
+description: Décodage base64 passé directement à un shell, pour cacher la vraie commande.
+references:
+  - https://attack.mitre.org/techniques/T1140/
+  - https://attack.mitre.org/techniques/T1027/
+author: Ilyes Benkhadra
+date: 2026-12-15
+status: test
+tags:
+  - attack.defense-evasion
+  - attack.t1140
+  - attack.t1027
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    CommandLine|re: 'base64\s+(-d|--decode)\s.*\|\s*(ba|z|da)?sh([^a-z]|$)'
+  condition: selection
+falsepositives:
+  - Peu probables
+level: high

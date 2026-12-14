@@ -1,0 +1,6 @@
+match:
+  - {Image: /bin/bash, TargetFilename: /etc/sudoers}
+  - {Image: /usr/bin/tee, TargetFilename: /etc/sudoers.d/99-backdoor}
+no_match:
+  - {Image: /usr/sbin/visudo, TargetFilename: /etc/sudoers}
+  - {Image: /usr/bin/vim, TargetFilename: /etc/sudo.conf}

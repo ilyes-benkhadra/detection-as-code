@@ -1,0 +1,27 @@
+title: Reverse shell bash via /dev/tcp ou /dev/udp
+id: 46e1b501-ac56-5a30-87e1-f2b3b263e916
+description: |
+  bash sait ouvrir une socket avec les pseudo-fichiers /dev/tcp/IP/PORT. Lancé avec
+  `bash -c 'bash -i >& /dev/tcp/...'`, cela donne un reverse shell sans aucun outil.
+  Attention : si l'attaquant tape la redirection dans un shell déjà ouvert, aucun
+  processus n'est créé et seule la détection réseau peut le voir.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+author: Ilyes Benkhadra
+date: 2026-12-15
+status: test
+tags:
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+      - '/dev/tcp/'
+      - '/dev/udp/'
+  condition: selection
+falsepositives:
+  - Scripts de supervision qui testent un port avec /dev/tcp (filtrer par chemin du script)
+level: high

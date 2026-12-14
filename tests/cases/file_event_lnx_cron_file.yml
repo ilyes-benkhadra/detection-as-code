@@ -1,0 +1,7 @@
+match:
+  - {Image: /bin/bash, TargetFilename: /etc/crontab}
+  - {Image: /usr/bin/cp, TargetFilename: /etc/cron.d/updater}
+  - {Image: /usr/bin/crontab, TargetFilename: /var/spool/cron/crontabs/www-data}
+no_match:
+  - {Image: /usr/bin/dpkg, TargetFilename: /etc/cron.daily/logrotate}
+  - {Image: /bin/bash, TargetFilename: /etc/cron.allow.bak/notes}

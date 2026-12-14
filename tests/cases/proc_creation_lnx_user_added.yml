@@ -1,0 +1,5 @@
+match:
+  - {Image: /usr/sbin/useradd, CommandLine: "useradd -m -s /bin/bash -G sudo support"}
+  - {Image: /usr/sbin/adduser, CommandLine: "adduser backup2"}
+no_match:
+  - {Image: /usr/sbin/usermod, CommandLine: "usermod -aG docker alice"}

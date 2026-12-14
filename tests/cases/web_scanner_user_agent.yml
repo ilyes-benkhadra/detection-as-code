@@ -1,0 +1,7 @@
+match:
+  - {cs-user-agent: "sqlmap/1.8.2#stable (https://sqlmap.org)"}
+  - {cs-user-agent: "Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)"}
+  - {cs-user-agent: "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"}
+no_match:
+  - {cs-user-agent: "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0"}
+  - {cs-user-agent: "curl/8.5.0"}

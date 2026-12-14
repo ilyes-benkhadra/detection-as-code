@@ -1,0 +1,6 @@
+match:
+  - {Image: /sbin/insmod, CommandLine: "insmod /tmp/diamorphine.ko"}
+  - {Image: /sbin/modprobe, CommandLine: "modprobe /tmp/rk.ko"}
+no_match:
+  - {Image: /sbin/modprobe, CommandLine: "modprobe br_netfilter"}
+  - {Image: /sbin/lsmod, CommandLine: "lsmod"}

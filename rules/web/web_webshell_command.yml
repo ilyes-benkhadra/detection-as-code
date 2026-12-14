@@ -1,0 +1,30 @@
+title: Commande système passée à un webshell
+id: b6147c9d-3795-5dd7-81d5-14901439ee83
+description: Requête vers un script web avec un paramètre contenant une commande système.
+references:
+  - https://attack.mitre.org/techniques/T1505/003/
+author: Ilyes Benkhadra
+date: 2026-12-15
+status: test
+tags:
+  - attack.persistence
+  - attack.t1505.003
+logsource:
+  category: webserver
+detection:
+  selection_param:
+    cs-uri-query|re: '(?i)(^|&)(cmd|exec|command|c)='
+  selection_cmd:
+    cs-uri-query|contains:
+      - 'whoami'
+      - 'id%3B'
+      - 'uname'
+      - 'cat+%2Fetc'
+      - 'cat%20/etc'
+      - '/bin/sh'
+      - 'nc+-e'
+      - 'powershell'
+  condition: all of selection_*
+falsepositives:
+  - Applications légitimes avec un paramètre « cmd » (vérifier l'URL)
+level: high

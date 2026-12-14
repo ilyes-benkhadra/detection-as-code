@@ -1,0 +1,31 @@
+title: Tâche cron ajoutée en ligne de commande
+id: faed180f-b3e7-5f7c-bbd3-f478ddd52a3f
+description: |
+  Détecte l'ajout d'une tâche planifiée sans éditeur interactif : `crontab fichier`,
+  `crontab -` alimenté par un pipe, ou une écriture directe dans /etc/crontab.
+  C'est la persistance Linux la plus classique.
+references:
+  - https://attack.mitre.org/techniques/T1053/003/
+author: Ilyes Benkhadra
+date: 2026-12-15
+status: test
+tags:
+  - attack.persistence
+  - attack.t1053.003
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_crontab:
+    Image|endswith: '/crontab'
+  filter_read_only:
+    CommandLine|re: 'crontab\s+(-u\s+\S+\s+)?-[lre](\s|$)'
+  selection_write_etc:
+    CommandLine|contains:
+      - '>> /etc/crontab'
+      - '> /etc/crontab'
+      - '/etc/cron.d/'
+  condition: (selection_crontab and not filter_read_only) or selection_write_etc
+falsepositives:
+  - Outils de déploiement (Ansible, Puppet) qui installent des crontabs
+level: medium

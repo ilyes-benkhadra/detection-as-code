@@ -1,0 +1,43 @@
+title: Reverse shell lancé avec netcat, ncat ou socat
+id: 3dc37091-e8e3-5129-b2ad-f68b395b6475
+description: |
+  Détecte un outil réseau généraliste (nc, ncat, netcat, socat) lancé avec une option
+  qui branche un shell sur une connexion réseau (-e, -c, exec:, system:).
+  C'est la façon la plus courante d'obtenir un shell interactif après une exploitation.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://gtfobins.github.io/gtfobins/socat/
+author: Ilyes Benkhadra
+date: 2026-12-15
+status: test
+tags:
+  - attack.execution
+  - attack.t1059.004
+  - attack.command-and-control
+  - attack.t1095
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_netcat_img:
+    Image|endswith:
+      - '/nc'
+      - '/ncat'
+      - '/netcat'
+      - '/nc.traditional'
+  selection_netcat_args:
+    CommandLine|contains:
+      - ' -e '
+      - ' -c '
+      - ' --exec '
+      - ' --sh-exec '
+  selection_socat_img:
+    Image|endswith: '/socat'
+  selection_socat_args:
+    CommandLine|contains:
+      - 'exec:'
+      - 'system:'
+  condition: (selection_netcat_img and selection_netcat_args) or (selection_socat_img and selection_socat_args)
+falsepositives:
+  - Administrateurs qui testent une connectivité avec un shell (rare et à justifier)
+level: high

@@ -1,0 +1,7 @@
+match:
+  - {cs-uri-stem: /download, cs-uri-query: "file=../../../../etc/passwd"}
+  - {cs-uri-stem: /view, cs-uri-query: "page=..%2f..%2f..%2fetc%2fpasswd"}
+  - {cs-uri-stem: /index.php, cs-uri-query: "p=php://filter/convert.base64-encode/resource=config"}
+no_match:
+  - {cs-uri-stem: /download, cs-uri-query: "file=rapport-2026.pdf"}
+  - {cs-uri-stem: /docs/guide.html, cs-uri-query: ""}

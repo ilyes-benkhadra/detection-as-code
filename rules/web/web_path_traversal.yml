@@ -1,0 +1,36 @@
+title: Traversée de répertoires ou inclusion de fichier local
+id: 6ea68833-74cd-5043-85b0-acdc72bf2667
+description: Tentative de lire un fichier hors de la racine web (../../etc/passwd).
+references:
+  - https://owasp.org/www-community/attacks/Path_Traversal
+  - https://attack.mitre.org/techniques/T1190/
+author: Ilyes Benkhadra
+date: 2026-12-15
+status: test
+tags:
+  - attack.initial-access
+  - attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection_traversal:
+    - cs-uri-query|contains:
+        - '../'
+        - '..%2f'
+        - '%2e%2e/'
+        - '%2e%2e%2f'
+        - '..%5c'
+    - cs-uri-stem|contains:
+        - '../'
+        - '%2e%2e'
+  selection_targets:
+    - cs-uri-query|contains:
+        - '/etc/passwd'
+        - '/etc/shadow'
+        - '/proc/self/environ'
+        - 'win.ini'
+        - 'php://filter'
+  condition: 1 of selection_*
+falsepositives:
+  - Rares
+level: high

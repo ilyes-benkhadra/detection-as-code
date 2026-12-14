@@ -1,0 +1,23 @@
+title: Création d'un compte local
+id: 7ae4f469-e946-5c87-b932-5a94052b4581
+description: Création d'un utilisateur local, souvent utilisée pour garder un accès.
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+author: Ilyes Benkhadra
+date: 2026-12-15
+status: test
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    Image|endswith:
+      - '/useradd'
+      - '/adduser'
+  condition: selection
+falsepositives:
+  - Création de comptes par les administrateurs (corréler avec un ticket)
+level: low

@@ -1,0 +1,10 @@
+match:
+  - {Image: /usr/bin/crontab, CommandLine: "crontab /tmp/.x"}
+  - {Image: /usr/bin/crontab, CommandLine: "crontab -"}
+  - {Image: /bin/bash, CommandLine: "bash -c 'echo \"* * * * * root /tmp/.s\" >> /etc/crontab'"}
+  - {Image: /bin/sh, CommandLine: "sh -c 'cp /tmp/job /etc/cron.d/update'"}
+no_match:
+  - {Image: /usr/bin/crontab, CommandLine: "crontab -l"}
+  - {Image: /usr/bin/crontab, CommandLine: "crontab -u alice -l"}
+  - {Image: /usr/bin/crontab, CommandLine: "crontab -e"}
+  - {Image: /bin/cat, CommandLine: "cat /etc/crontab"}
