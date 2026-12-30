@@ -6,6 +6,7 @@ references:
   - https://attack.mitre.org/techniques/T1027/
 author: Ilyes Benkhadra
 date: 2026-12-15
+modified: 2026-12-30
 status: test
 tags:
   - attack.defense-evasion
@@ -16,7 +17,7 @@ logsource:
   category: process_creation
 detection:
   selection:
-    CommandLine|re: 'base64\s+(-d|--decode)\s.*\|\s*(ba|z|da)?sh([^a-z]|$)'
+    CommandLine|re: 'base64\s+(-d|--decode).*\|\s*(sudo\s+(-\S+\s+)*)?(/\S*/)?(ba|z|da)?sh([^a-z]|$)'
   condition: selection
 falsepositives:
   - Peu probables

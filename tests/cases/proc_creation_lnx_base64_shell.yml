@@ -1,6 +1,11 @@
 match:
   - {Image: /bin/bash, CommandLine: "bash -c 'echo YmFzaCAtaQ== | base64 -d | bash'"}
   - {Image: /bin/sh, CommandLine: "sh -c 'base64 --decode /tmp/p | sh'"}
+  - {Image: /bin/sh, CommandLine: "sh -c 'echo aWQ= | base64 -d | /bin/bash'"}
+  - {Image: /bin/sh, CommandLine: "sh -c 'echo aWQ=|base64 -d|bash'"}
+  - {Image: /bin/sh, CommandLine: "sh -c 'echo aWQ= | base64 -d | sudo -n sh'"}
 no_match:
+  - {Image: /bin/sh, CommandLine: "sh -c 'base64 -d f.b64 | sha256sum'"}
+  - {Image: /bin/sh, CommandLine: "sh -c 'base64 -d key.b64 | /usr/bin/ssh-add -'"}
   - {Image: /usr/bin/base64, CommandLine: "base64 -d cert.b64 > cert.pem"}
   - {Image: /bin/bash, CommandLine: "bash -c 'cat f | base64'"}

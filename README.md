@@ -102,6 +102,15 @@ redirection de port, un `crontab -l`, un `chmod 755`) : c'est là que naissent l
 positifs en production. Les règles de corrélation (brute force) se testent sur une série
 d'événements horodatés avec les alertes attendues.
 
+Les vrais positifs couvrent aussi les **variantes** d'une même attaque, car une règle trop
+littérale se rate pour un détail d'écriture :
+
+| Règle | Forme évidente | Variantes également testées |
+| --- | --- | --- |
+| Téléchargement exécuté | `curl … \| bash` | `\| /bin/bash`, `\| sudo -E bash -`, `bash <(curl …)`, `bash -c "$(curl …)"` |
+| Base64 exécuté | `base64 -d \| bash` | `base64 -d\|bash`, `\| /bin/bash`, `\| sudo -n sh` |
+| Bit SUID | `chmod 4755`, `chmod u+s` | `chmod 04755`, `chmod u+xs`, `chmod u=rwxs` |
+
 Le moteur (`dac/engine.py`) parcourt l'arbre de conditions produit par pySigma et gère
 les modificateurs courants : `contains`, `startswith`, `endswith`, `all`, `re`, `cidr`,
 `cased`, `exists`, comparaisons numériques, `1 of`, `all of`, `not`, mots-clés plein
@@ -119,6 +128,9 @@ Layer » → « Upload from local »).
 - **Une ligne de commande se contourne** : `/usr/bin/s\ocat`, une copie renommée de
   `nc`, ou une variable d'environnement passent sous la plupart des règles processus.
   C'est pour ça qu'on superpose des détections (processus, fichier, réseau).
+- **`curl … | bash` tapé dans un terminal** crée deux processus séparés, `curl …` et `bash` :
+  aucune ligne de commande ne contient le tube. La règle voit la forme complète seulement
+  quand un shell la reçoit en argument (`sh -c '…'` : cron, SSH, webshell).
 - **`bash -i >& /dev/tcp/...` tapé dans un shell déjà ouvert** ne crée aucun processus :
   seule une sonde réseau (Suricata, Zeek) le voit.
 - **Lucene ne gère pas tous les motifs regex** et ES|QL ne gère pas les mots-clés plein

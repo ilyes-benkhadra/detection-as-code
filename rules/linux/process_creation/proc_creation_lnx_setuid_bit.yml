@@ -8,6 +8,7 @@ references:
   - https://attack.mitre.org/techniques/T1548/001/
 author: Ilyes Benkhadra
 date: 2026-12-15
+modified: 2026-12-30
 status: test
 tags:
   - attack.privilege-escalation
@@ -23,7 +24,10 @@ detection:
     - CommandLine|contains:
         - 'u+s'
         - '+s '
-    - CommandLine|re: '\s[4-7][0-7]{3}\s'
+    # 4755, mais aussi 04755
+    - CommandLine|re: '\s0*[4-7][0-7]{3}\s'
+    # u+xs, u=rwxs, a+s : le s n'est pas forcément collé au signe
+    - CommandLine|re: '\s([ugoa]*[ua][ugoa]*)?[+=][rwxXst]*s'
   condition: all of selection_*
 falsepositives:
   - Installation de paquets qui posent volontairement le bit SUID (passwd, ping)

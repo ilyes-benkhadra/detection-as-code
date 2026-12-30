@@ -8,6 +8,7 @@ references:
   - https://attack.mitre.org/techniques/T1059/004/
 author: Ilyes Benkhadra
 date: 2026-12-15
+modified: 2026-12-30
 status: test
 tags:
   - attack.command-and-control
@@ -23,8 +24,11 @@ detection:
       - 'curl '
       - 'wget '
   selection_pipe:
-    CommandLine|re: '\|\s*(sudo\s+)?(ba|z|da)?sh([^a-z]|$)'
-  condition: all of selection_*
+    CommandLine|re: '\|\s*(sudo\s+(-\S+\s+)*)?(/\S*/)?(ba|z|da)?sh([^a-z]|$)'
+  # Même effet sans tube : bash -c "$(curl ...)" et bash <(curl ...)
+  selection_subst:
+    CommandLine|re: '[\s/"''](ba|z|da)?sh\s+(-c\s+["'']?\$\(|<\()\s*(curl|wget)\s'
+  condition: (selection_dl and selection_pipe) or selection_subst
 falsepositives:
   - Installateurs officiels documentés ainsi (rustup, nvm) lancés par un développeur
 level: medium
