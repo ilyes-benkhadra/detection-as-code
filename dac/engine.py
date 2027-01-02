@@ -1,9 +1,9 @@
-"""Moteur d'évaluation Sigma minimal, pour tester les règles sur des événements JSON.
+"""Minimal Sigma evaluation engine, to test rules on JSON events.
 
-pySigma sait lire et convertir les règles, mais pas les exécuter. Ce module parcourt
-l'arbre de conditions que pySigma construit et l'évalue sur un événement (un dict).
-Le but n'est pas de remplacer un SIEM : c'est de pouvoir écrire des tests unitaires
-« cet événement doit déclencher la règle, celui-ci non », et de les lancer en CI.
+pySigma can read and convert rules, but not run them. This module walks the condition
+tree that pySigma builds and evaluates it against an event (a dict).
+The goal is not to replace a SIEM: it is to be able to write unit tests such as
+"this event must trigger the rule, that one must not", and to run them in CI.
 """
 
 from __future__ import annotations
@@ -41,22 +41,22 @@ from sigma.types import (
 
 Event = Mapping[str, Any]
 
-# Champ utilisé pour les recherches par mots-clés (sections « keywords » de Sigma).
+# Field used for keyword searches (Sigma "keywords" sections).
 KEYWORD_FIELDS = ("message", "raw")
 
 
 class UnsupportedSigmaFeature(Exception):
-    """Levée quand une règle utilise une fonction Sigma que ce moteur ne gère pas."""
+    """Raised when a rule uses a Sigma feature this engine does not support."""
 
 
 _REGEX_CACHE: dict[tuple[int, bool], tuple[SigmaString, re.Pattern[str]]] = {}
 
 
 def _string_regex(value: SigmaString, cased: bool) -> re.Pattern[str]:
-    """Traduit une chaîne Sigma (avec jokers * et ?) en regex ancrée, avec un cache.
+    """Translates a Sigma string (with * and ? wildcards) into an anchored regex, with a cache.
 
-    Les SigmaString ne sont pas hachables : on indexe le cache par identité d'objet et
-    on garde une référence à l'objet pour que son identifiant ne soit pas réutilisé.
+    SigmaString objects are not hashable: the cache is indexed by object identity, and
+    we keep a reference to the object so that its id is not reused.
     """
     key = (id(value), cased)
     cached = _REGEX_CACHE.get(key)
@@ -69,7 +69,7 @@ def _string_regex(value: SigmaString, cased: bool) -> re.Pattern[str]:
 
 
 def _get_field(event: Event, field: str) -> Any:
-    """Lit un champ, y compris un champ imbriqué écrit avec des points (process.name)."""
+    """Reads a field, including a nested field written with dots (process.name)."""
     if field in event:
         return event[field]
     current: Any = event
@@ -87,7 +87,7 @@ def _as_list(value: Any) -> list[Any]:
 
 
 def _match_value(expected: Any, actual: Any) -> bool:
-    """Compare une valeur Sigma à la valeur d'un champ de l'événement."""
+    """Compares a Sigma value with the value of an event field."""
     if isinstance(expected, SigmaExists):
         return (actual is not None) == expected.exists
     if isinstance(expected, SigmaNull):
@@ -165,14 +165,14 @@ def _evaluate(node: Any, event: Event) -> bool:
     if isinstance(node, ConditionFieldEqualsValueExpression):
         return _match_value(node.value, _get_field(event, node.field))
     if isinstance(node, ConditionValueExpression):
-        # Un mot-clé Sigma est une recherche plein texte : il suffit qu'il apparaisse
-        # quelque part dans le message, comme dans un SIEM.
+        # A Sigma keyword is a full-text search: it only has to appear
+        # somewhere in the message, as in a SIEM.
         return any(_match_keyword(node.value, event.get(f)) for f in KEYWORD_FIELDS)
     raise UnsupportedSigmaFeature(f"nœud de condition non géré : {type(node).__name__}")
 
 
 def rule_matches(rule: SigmaRule, event: Event) -> bool:
-    """Vrai si l'événement déclenche la règle (une des conditions suffit)."""
+    """True if the event triggers the rule (one matching condition is enough)."""
     for condition in rule.detection.parsed_condition:
         if _evaluate(condition.parse(), event):
             return True
@@ -199,11 +199,11 @@ def evaluate_correlation(
     events: Iterable[Event],
     timestamp_field: str = "timestamp",
 ) -> list[CorrelationAlert]:
-    """Évalue une règle de corrélation « event_count » sur une série d'événements.
+    """Evaluates an "event_count" correlation rule over a series of events.
 
-    On garde, par groupe (par exemple par IP source), une fenêtre glissante de la durée
-    `timespan`. Une alerte est émise la première fois que le seuil est atteint dans la
-    fenêtre, puis la fenêtre est vidée pour ne pas réémettre la même alerte en boucle.
+    For each group (by source IP, for example) we keep a sliding window of length
+    `timespan`. An alert is raised the first time the threshold is reached within the
+    window, then the window is cleared so the same alert is not raised over and over.
     """
     if correlation.type != SigmaCorrelationType.EVENT_COUNT:
         raise UnsupportedSigmaFeature(f"corrélation non gérée : {correlation.type}")
@@ -240,7 +240,7 @@ def evaluate_correlation(
 
 
 def load_collection(paths: Iterable[Path]) -> SigmaCollection:
-    """Charge toutes les règles (et corrélations) d'une liste de fichiers YAML."""
+    """Loads all the rules (and correlations) from a list of YAML files."""
     collection = SigmaCollection.load_ruleset([str(p) for p in paths])
     collection.resolve_rule_references()
     return collection

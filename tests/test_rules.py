@@ -1,7 +1,7 @@
-"""Chaque règle est testée sur ses propres cas : vrais positifs et vrais négatifs.
+"""Each rule is tested on its own cases: true positives and true negatives.
 
-Une règle sans cas de test fait échouer la CI : on ne fusionne pas une détection
-qu'on n'a jamais vue se déclencher.
+A rule without test cases fails the CI: we do not merge a detection that
+nobody has ever seen trigger.
 """
 
 from __future__ import annotations
@@ -91,5 +91,5 @@ def test_every_rule_is_mapped_to_attack() -> None:
 
 
 def test_collection_parses_standalone() -> None:
-    # Sanity : la même collection se recharge depuis le YAML sans référence au dépôt.
+    # Sanity check: the same collection reloads from YAML with no reference to the repository.
     SigmaCollection.from_yaml(RULES[0].read_text(encoding="utf-8"))

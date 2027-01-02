@@ -1,4 +1,4 @@
-"""Tests du moteur lui-même, indépendants des règles du dépôt."""
+"""Tests of the engine itself, independent of the repository's rules."""
 
 from sigma.collection import SigmaCollection
 
