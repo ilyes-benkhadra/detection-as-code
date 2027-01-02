@@ -1,18 +1,18 @@
-# Corrélation : on rejoue une série d'événements et on compte les alertes attendues.
+# Correlation: we replay a series of events and count the expected alerts.
 events:
-  # 6 échecs en 30 s depuis .171 -> 1 alerte
+  # 6 failures in 30 s from .171 -> 1 alert
   - {timestamp: "2026-12-15T02:00:00Z", message: "Failed password for root from 192.168.22.171 port 1 ssh2", src_ip: 192.168.22.171}
   - {timestamp: "2026-12-15T02:00:05Z", message: "Failed password for root from 192.168.22.171 port 2 ssh2", src_ip: 192.168.22.171}
   - {timestamp: "2026-12-15T02:00:10Z", message: "Invalid user test from 192.168.22.171 port 3", src_ip: 192.168.22.171}
   - {timestamp: "2026-12-15T02:00:15Z", message: "Failed password for root from 192.168.22.171 port 4 ssh2", src_ip: 192.168.22.171}
   - {timestamp: "2026-12-15T02:00:20Z", message: "Failed password for root from 192.168.22.171 port 5 ssh2", src_ip: 192.168.22.171}
   - {timestamp: "2026-12-15T02:00:30Z", message: "Failed password for root from 192.168.22.171 port 6 ssh2", src_ip: 192.168.22.171}
-  # 4 échecs d'un utilisateur distrait espacés de 2 min -> pas d'alerte
+  # 4 failures from an absent-minded user, 2 min apart -> no alert
   - {timestamp: "2026-12-15T08:00:00Z", message: "Failed password for alice from 10.0.0.12 port 1 ssh2", src_ip: 10.0.0.12}
   - {timestamp: "2026-12-15T08:02:00Z", message: "Failed password for alice from 10.0.0.12 port 2 ssh2", src_ip: 10.0.0.12}
   - {timestamp: "2026-12-15T08:04:00Z", message: "Failed password for alice from 10.0.0.12 port 3 ssh2", src_ip: 10.0.0.12}
   - {timestamp: "2026-12-15T08:06:00Z", message: "Accepted password for alice from 10.0.0.12 port 4 ssh2", src_ip: 10.0.0.12}
-  # 5 IP différentes, 1 échec chacune (spray lent) -> pas d'alerte par IP
+  # 5 different IPs, 1 failure each (slow spray) -> no per-IP alert
   - {timestamp: "2026-12-15T03:00:00Z", message: "Failed password for root from 203.0.113.1 port 1 ssh2", src_ip: 203.0.113.1}
   - {timestamp: "2026-12-15T03:00:01Z", message: "Failed password for root from 203.0.113.2 port 1 ssh2", src_ip: 203.0.113.2}
   - {timestamp: "2026-12-15T03:00:02Z", message: "Failed password for root from 203.0.113.3 port 1 ssh2", src_ip: 203.0.113.3}

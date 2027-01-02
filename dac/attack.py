@@ -1,7 +1,7 @@
-"""Noms et tactique principale des techniques MITRE ATT&CK utilisées par les règles.
+"""Names and main tactic of the MITRE ATT&CK techniques used by the rules.
 
-Une technique peut appartenir à plusieurs tactiques ; on retient la plus parlante pour
-le tableau de couverture. Source : https://attack.mitre.org (Enterprise).
+A technique can belong to several tactics; we keep the most telling one for the
+coverage table. Source: https://attack.mitre.org (Enterprise).
 """
 
 TACTIC_ORDER = [

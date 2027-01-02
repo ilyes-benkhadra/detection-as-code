@@ -1,10 +1,10 @@
-"""Ligne de commande : valider, tester, convertir et mesurer la couverture des règles.
+"""Command line: validate, test, convert and measure the coverage of the rules.
 
-    dac validate          contrôle qualité des métadonnées de chaque règle
-    dac test              rejoue les cas de test et affiche un tableau de résultats
-    dac convert           traduit les règles en requêtes Splunk, Lucene (Elastic) et ES|QL
-    dac coverage          génère la carte de couverture MITRE ATT&CK
-    dac hunt FICHIER      applique toutes les règles à un fichier d'événements JSON Lines
+    dac validate          quality check of each rule's metadata
+    dac test              replays the test cases and prints a results table
+    dac convert           translates the rules into Splunk, Lucene (Elastic) and ES|QL queries
+    dac coverage          generates the MITRE ATT&CK coverage map
+    dac hunt FILE         applies every rule to a JSON Lines event file
 """
 
 from __future__ import annotations
@@ -109,12 +109,12 @@ def cmd_convert(args: argparse.Namespace) -> int:
         converted = 0
         for rule in collection.rules:
             if isinstance(rule, SigmaRule) and rule._backreferences:
-                # Brique d'une corrélation : convertie avec la corrélation elle-même.
+                # Building block of a correlation: converted together with the correlation itself.
                 continue
             sub = load_collection([_source(rule)] + _referenced_sources(rule, collection))
             try:
                 queries = backend.convert(sub)
-            except Exception as exc:  # noqa: BLE001 - on veut un rapport, pas un arrêt
+            except Exception as exc:  # noqa: BLE001 - we want a report, not a crash
                 report.append(f"{target}: {_source(rule).name}: {exc}")
                 continue
             if not queries:
@@ -236,7 +236,7 @@ def cmd_hunt(args: argparse.Namespace) -> int:
                 alerts.append({"timestamp": event.get("timestamp", ""), "rule": rule.title,
                                "level": level, "techniques": _techniques(rule),
                                "event": event})
-    # Chronologie : l'ordre des alertes raconte l'attaque.
+    # Timeline: the order of the alerts tells the story of the attack.
     alerts.sort(key=lambda a: str(a["timestamp"]))
     for alert in alerts:
         print(json.dumps(alert, ensure_ascii=False))

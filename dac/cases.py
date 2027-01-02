@@ -1,4 +1,4 @@
-"""Lecture des cas de test associés aux règles (tests/cases/<nom de la règle>.yml)."""
+"""Loads the test cases attached to the rules (tests/cases/<rule name>.yml)."""
 
 from __future__ import annotations
 

